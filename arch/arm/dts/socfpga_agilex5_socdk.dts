@@ -8,7 +8,7 @@
 	model = "SoCFPGA Agilex5 SoCDK";
 
 	aliases {
-		serial0 = &uart0;
+		serial1 = &uart1;
 		ethernet0 = &gmac0;
 		ethernet2 = &gmac2;
 	};
@@ -70,9 +70,12 @@
 	status = "okay";
 };
 
-&uart0 {
+
+
+&uart1 {
 	status = "okay";
 };
+
 
 &usbphy0 {
 	status = "okay";
