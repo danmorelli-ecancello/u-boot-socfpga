@@ -472,7 +472,7 @@
 	bootph-all;
 };
 
-&uart0 {
+&uart1 {
 	bootph-all;
 };
 
