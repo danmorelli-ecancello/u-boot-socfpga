@@ -17,18 +17,10 @@
 		compatible = "gpio-leds";
 		hps0 {
 			label = "hps_led0";
-			gpios = <&portb 20 GPIO_ACTIVE_HIGH>;
+			gpios = <&porta 17 GPIO_ACTIVE_LOW>;
 		};
 
-		hps1 {
-			label = "hps_led1";
-			gpios = <&portb 19 GPIO_ACTIVE_HIGH>;
-		};
 
-		hps2 {
-			label = "hps_led2";
-			gpios = <&portb 21 GPIO_ACTIVE_HIGH>;
-		};
 	};
 
 	memory {
@@ -194,7 +186,7 @@
 };
 
 &gmac0 {
-	status = "disabled";
+	status = "okay";
 	phy-mode = "rgmii";
 	phy-handle = <&emac0_phy0>;
 
@@ -205,13 +197,13 @@
 		#size-cells = <0>;
 		compatible = "snps,dwxgmac-mdio";
 		emac0_phy0: ethernet-phy@0 {
-			reg = <0>;
+			reg = <1>;
 		};
 	};
 };
 
 &gmac2 {
-	status = "okay";
+	status = "disabled";
 	phy-mode = "rgmii";
 	phy-handle = <&emac2_phy0>;
 
