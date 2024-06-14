@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0
  *
- * Copyright (C) 2017-2023 Intel Corporation <www.intel.com>
+ * Copyright (C) 2017-2024 Intel Corporation <www.intel.com>
  *
  */
 
@@ -41,7 +41,6 @@
 
 /* Magic word to indicate L2 reset is completed */
 #define L2_RESET_DONE_STATUS		0x1228E5E7
-#define CONFIG_SYS_CACHELINE_SIZE	64
 #define CFG_SYS_MEM_RESERVE_SECURE	0	/* using OCRAM, not DDR */
 
 /*
@@ -67,21 +66,9 @@
  * NAND support
  */
 #ifdef CONFIG_NAND_DENALI
-#define CONFIG_SYS_NAND_ONFI_DETECTION
-#define CONFIG_SYS_MAX_NAND_DEVICE	1
-
 #define CFG_SYS_NAND_U_BOOT_SIZE	(1 * 1024 * 1024)
 #define CFG_SYS_NAND_U_BOOT_DST	CONFIG_TEXT_BASE
 #endif /* CONFIG_NAND_DENALI */
-
-/*
- * Environment variable
- */
-#if IS_ENABLED(CONFIG_SPL_ATF)
-#define CONFIG_BOOTFILE "kernel.itb"
-#else
-#define CONFIG_BOOTFILE "Image"
-#endif
 
 #if IS_ENABLED(CONFIG_DISTRO_DEFAULTS)
 #if IS_ENABLED(CONFIG_CMD_MMC)
@@ -99,7 +86,7 @@
 #define BOOTENV_DEV_QSPI(devtypeu, devtypel, instance) \
 	"bootcmd_qspi=ubi detach; sf probe && " \
 	"setenv mtdids 'nor0=nor0,nand0=nand.0' && " \
-	"setenv mtdparts 'mtdparts=nor0:66m(u-boot),190m(root);nand.0:2m(u-boot),500m(nand_root)' && " \
+	"setenv mtdparts 'mtdparts=nor0:66m(u-boot),190m(root);nand.0:2m(nand_uboot),500m(nand_root)' && " \
 	"env select UBI; saveenv && " \
 	"ubi part root && " \
 	"if ubi part root && ubi readvol ${scriptaddr} script; " \
@@ -122,7 +109,7 @@
 #define BOOTENV_DEV_NAND(devtypeu, devtypel, instance) \
 	"bootcmd_nand=ubi detach && " \
 	"setenv mtdids 'nor0=nor0,nand0=nand.0' && " \
-	"setenv mtdparts 'mtdparts=nor0:66m(u-boot),190m(qspi_root);nand.0:2m(u-boot),500m(root)' && " \
+	"setenv mtdparts 'mtdparts=nor0:66m(qspi_uboot),190m(qspi_root);nand.0:2m(u-boot),500m(root)' && " \
 	"env select UBI; saveenv && " \
 	"ubi part root && " \
 	"ubi readvol ${scriptaddr} script && " \
