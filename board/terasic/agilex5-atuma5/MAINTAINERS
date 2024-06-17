@@ -1,6 +1,6 @@
 SOCFPGA BOARD
 M:	Tien Fong Chee <tien.fong.chee@intel.com>
 S:	Maintained
-F:	board/intel/agilex5-socdk/
+F:	board/terasic/agilex5-atuma5/
 F:	include/configs/socfpga_agilex5_atuma5.h
-F:	configs/socfpga_agilex5_defconfig
+F:	configs/socfpga_agilex5_atuma5_defconfig

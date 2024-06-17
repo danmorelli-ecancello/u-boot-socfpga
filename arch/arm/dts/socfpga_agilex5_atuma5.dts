@@ -130,24 +130,7 @@
 	status = "okay";
 };
 
-&nand {
-	status = "okay";
 
-	flash1: flash@0 {
-		reg = <0>;
-		#address-cells = <1>;
-		#size-cells = <1>;
-
-		partition@0 {
-			label = "u-boot";
-			reg = <0 0x200000>;
-		};
-		partition@200000 {
-			label = "root";
-			reg = <0x200000 0x3fe00000>;
-		};
-	};
-};
 
 &qspi {
 	flash0: flash@0 {
@@ -166,21 +149,7 @@
 		cdns,tchsh-ns = <4>;
 		cdns,tslch-ns = <4>;
 
-		partitions {
-			compatible = "fixed-partitions";
-			#address-cells = <1>;
-			#size-cells = <1>;
 
-			qspi_boot: partition@0 {
-				label = "u-boot";
-				reg = <0x0 0x04200000>;
-			};
-
-			root: partition@4200000 {
-				label = "root";
-				reg = <0x04200000 0x0BE00000>;
-			};
-		};
 	};
 };
 

@@ -238,6 +238,10 @@ config TARGET_SOCFPGA_AGILEX_SOCDK
 config TARGET_SOCFPGA_AGILEX5_SOCDK
 	bool "Intel SOCFPGA SoCDK (Agilex5)"
 	select TARGET_SOCFPGA_AGILEX5
+	
+config TARGET_SOCFPGA_AGILEX5_ATUMA5
+	bool "Terasic Atum A5 (Agilex5)"
+	select TARGET_SOCFPGA_AGILEX5		
 
 config TARGET_SOCFPGA_AGILEX7_SOCDK
 	bool "Intel SOCFPGA SoCDK (Agilex7)"
@@ -325,6 +329,7 @@ config SYS_BOARD
 	default "chameleonv3" if TARGET_SOCFPGA_CHAMELEONV3
 	default "cyclone5-socdk" if TARGET_SOCFPGA_CYCLONE5_SOCDK
 	default "dbm-soc1" if TARGET_SOCFPGA_DEVBOARDS_DBM_SOC1
+	default "agilex5-atuma5" if TARGET_SOCFPGA_AGILEX5_ATUMA5
 	default "de0-nano-soc" if TARGET_SOCFPGA_TERASIC_DE0_NANO
 	default "de1-soc" if TARGET_SOCFPGA_TERASIC_DE1_SOC
 	default "de10-nano" if TARGET_SOCFPGA_TERASIC_DE10_NANO
@@ -356,6 +361,7 @@ config SYS_VENDOR
 	default "google" if TARGET_SOCFPGA_CHAMELEONV3
 	default "keymile" if TARGET_SOCFPGA_ARRIA5_SECU1
 	default "softing" if TARGET_SOCFPGA_SOFTING_VINING_FPGA
+	default "terasic" if TARGET_SOCFPGA_AGILEX5_ATUMA5
 	default "terasic" if TARGET_SOCFPGA_TERASIC_DE0_NANO
 	default "terasic" if TARGET_SOCFPGA_TERASIC_DE1_SOC
 	default "terasic" if TARGET_SOCFPGA_TERASIC_DE10_NANO
@@ -376,6 +382,7 @@ config SYS_CONFIG_NAME
 	default "socfpga_chameleonv3" if TARGET_SOCFPGA_CHAMELEONV3
 	default "socfpga_cyclone5_socdk" if TARGET_SOCFPGA_CYCLONE5_SOCDK
 	default "socfpga_dbm_soc1" if TARGET_SOCFPGA_DEVBOARDS_DBM_SOC1
+	default "socfpga_agilex5_atuma5" if TARGET_SOCFPGA_AGILEX5_ATUMA5
 	default "socfpga_de0_nano_soc" if TARGET_SOCFPGA_TERASIC_DE0_NANO
 	default "socfpga_de1_soc" if TARGET_SOCFPGA_TERASIC_DE1_SOC
 	default "socfpga_de10_nano" if TARGET_SOCFPGA_TERASIC_DE10_NANO
