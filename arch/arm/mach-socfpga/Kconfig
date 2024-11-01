@@ -291,6 +291,10 @@ config TARGET_SOCFPGA_SOFTING_VINING_FPGA
 config TARGET_SOCFPGA_SR1500
 	bool "SR1500 (Cyclone V)"
 	select TARGET_SOCFPGA_CYCLONE5
+	
+config TARGET_SOCFPGA_AGILEX_TERASIC_MA27
+	bool "Terasic MA27 (Agilex)"
+	select TARGET_SOCFPGA_AGILEX	
 
 config TARGET_SOCFPGA_STRATIX10_SOCDK
 	bool "Intel SOCFPGA SoCDK (Stratix 10)"
@@ -322,6 +326,7 @@ config SYS_BOARD
 	default "agilex7-socdk" if TARGET_SOCFPGA_AGILEX7_SOCDK
 	default "agilex5-socdk" if TARGET_SOCFPGA_AGILEX5_SOCDK
 	default "agilex-n6010" if TARGET_SOCFPGA_AGILEX_N6010
+	default "agilex-ma27" if TARGET_SOCFPGA_AGILEX_TERASIC_MA27
 	default "agilex-socdk" if TARGET_SOCFPGA_AGILEX_SOCDK
 	default "arria5-socdk" if TARGET_SOCFPGA_ARRIA5_SOCDK
 	default "arria10-socdk" if TARGET_SOCFPGA_ARRIA10_SOCDK
@@ -347,6 +352,7 @@ config SYS_VENDOR
 	default "intel" if TARGET_SOCFPGA_AGILEX7_SOCDK
 	default "intel" if TARGET_SOCFPGA_AGILEX5_SOCDK
 	default "intel" if TARGET_SOCFPGA_AGILEX_N6010
+	default "terasic" if TARGET_SOCFPGA_AGILEX_TERASIC_MA27
 	default "intel" if TARGET_SOCFPGA_AGILEX_SOCDK
 	default "intel" if TARGET_SOCFPGA_N5X_SOCDK
 	default "altera" if TARGET_SOCFPGA_ARRIA5_SOCDK
@@ -372,6 +378,7 @@ config SYS_CONFIG_NAME
 	default "socfpga_agilex7_socdk" if TARGET_SOCFPGA_AGILEX7_SOCDK
 	default "socfpga_agilex5_socdk" if TARGET_SOCFPGA_AGILEX5_SOCDK
 	default "socfpga_agilex_n6010" if TARGET_SOCFPGA_AGILEX_N6010
+	default "socfpga_agilex_ma27" if TARGET_SOCFPGA_AGILEX_TERASIC_MA27
 	default "socfpga_agilex_socdk" if TARGET_SOCFPGA_AGILEX_SOCDK
 	default "socfpga_arria5_secu1" if TARGET_SOCFPGA_ARRIA5_SECU1
 	default "socfpga_arria5_socdk" if TARGET_SOCFPGA_ARRIA5_SOCDK
