@@ -576,6 +576,7 @@ dtb-$(CONFIG_ARCH_SOCFPGA) +=				\
 	socfpga_cyclone5_vining_fpga.dtb		\
 	socfpga_n5x_socdk.dtb				\
 	socfpga_stratix10_socdk.dtb			\
+	socfpga_stratix10_titan_s10_som.dtb			\
 	socfpga_stratix10_socdk_nand.dtb                \
 	socfpga_stratix10_socdk_qspi.dtb
 
