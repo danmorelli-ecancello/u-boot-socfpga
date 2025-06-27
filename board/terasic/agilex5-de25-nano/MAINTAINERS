@@ -1,0 +1,8 @@
+SOCFPGA BOARD
+M:	Tien Fong Chee <tien.fong.chee@intel.com>
+M:	Teik Heng Chong <teik.heng.chong@intel.com>
+M:	Jit Loon Lim <jit.loon.lim@intel.com>
+S:	Maintained
+F:	board/terasic/agilex5-de25-nano/
+F:	include/configs/socfpga_agilex5_de25_nano.h
+F:	configs/socfpga_agilex5_de25_nano_defconfig
