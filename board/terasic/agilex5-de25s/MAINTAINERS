@@ -1,0 +1,6 @@
+SOCFPGA BOARD
+M:	Tien Fong Chee <tien.fong.chee@intel.com>
+S:	Maintained
+F:	board/terasic/agilex5-de25s/
+F:	include/configs/socfpga_agilex5_de25s.h
+F:	configs/socfpga_agilex5_de25s_defconfig
