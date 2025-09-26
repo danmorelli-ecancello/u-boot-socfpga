@@ -446,6 +446,7 @@ dtb-$(CONFIG_ARCH_SOCFPGA) +=				\
 	socfpga_agilex3_socdk.dtb			\
 	socfpga_agilex5_socdk.dtb			\
 	socfpga_agilex5_emu.dtb			\
+	socfpga_agilex5_comet_a65.dtb \
 	socfpga_agilex7m_socdk.dtb			\
 	socfpga_agilex7m_socdk_nand.dtb			\
 	socfpga_arria5_secu1.dtb			\
