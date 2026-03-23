@@ -63,6 +63,10 @@
 	 *	      <0x8 0x80000000 0x1 0x40000000>;
 	 * };
 	 */
+	 
+	memory {
+		reg = <0x0 0x80000000 0x0 0x80000000>;
+	};
 
 	chosen {
 		stdout-path = "serial0:115200n8";
@@ -226,6 +230,23 @@
 	};
 };
 
+&gmac1 {
+	status = "okay";
+	phy-mode = "rgmii";
+	phy-handle = <&emac1_phy0>;
+
+	max-frame-size = <9000>;
+
+	mdio0 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "snps,dwxgmac-mdio";
+		emac1_phy0: ethernet-phy@0 {
+			reg = <0>;
+		};
+	};
+};
+
 &gmac2 {
 	status = "okay";
 	phy-mode = "rgmii";
@@ -245,7 +266,7 @@
 
 #if !defined(CONFIG_SOCFPGA_SECURE_VAB_AUTH)
 &fdt_0_blob {
-	filename = "arch/arm/dts/socfpga_agilex5_socdk.dtb";
+	filename = "arch/arm/dts/socfpga_agilex5_socdk_013b.dtb";
 };
 
 /* To add NAND dtb when ready in future */
